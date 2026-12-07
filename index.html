@@ -284,6 +284,10 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
 .topic figure { order: -1; margin: 0; border: 1px solid var(--rule); background: #ffffff; }
 .topic figure.sketch { background: var(--sheet); color: var(--muted); padding: 6px; }
 .topic figure.sketch svg { display: block; width: 100%; height: auto; }
+.topic.wide { grid-template-columns: minmax(0, 1fr); }
+.topic.wide figure { order: 0; max-width: none; border: 0; background: none; }
+.topic.wide figure img { border: 1px solid var(--rule); background: #ffffff; }
+.topic figcaption { margin-top: 6px; color: var(--muted); font-size: 14px; line-height: 1.5; }
 
 .page-title { font-size: 28px; font-weight: 700; color: var(--name); padding-top: 18px; }
 .view { display: flex; flex-direction: column; gap: 22px; }
@@ -479,6 +483,7 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
       <section class="section" aria-labelledby="news">
         <h2 id="news" class="section-title">What’s new?</h2>
         <ul class="ledger news">
+          <li><span>GRID-UAV, on giving UAV vision-language-action policies a sense of 3D, is out as a preprint on <a href="https://arxiv.org/html/2611.23491v1" target="_blank" rel="noopener">arXiv</a>, with <a href="https://github.com/anas2908/GRID-UAV" target="_blank" rel="noopener">code and weights</a></span><span class="when">Nov 2026</span></li>
           <li><span>RadJEPA appears at <a href="https://2026.emnlp.org" target="_blank" rel="noopener">EMNLP 2026</a> in Budapest</span><span class="when">Oct 2026</span></li>
           <li><span>Started a PhD in Computer Vision at <a href="https://mbzuai.ac.ae" target="_blank" rel="noopener">MBZUAI</a>, UAE</span><span class="when">Aug 2026</span></li>
           <li><span>Submitted the MS thesis at <a href="https://www.iitb.ac.in" target="_blank" rel="noopener">IIT Bombay</a></span><span class="when">Jun 2026</span></li>
@@ -503,6 +508,14 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
             <rect x="100" y="115" width="16" height="14" fill="currentColor" fill-opacity="0.15"/>
             <path d="M30 142h140" stroke-dasharray="4 6" stroke-width="1.5"/>
           </svg></figure>
+        </article>
+
+        <article class="topic wide">
+          <p><strong>GRID-UAV: 3D grounding for UAV navigation (2026).</strong> Vision-language-action models see through 2D encoders that capture little 3D structure, yet a UAV picks its own altitude, must judge distances tens of meters away and must relate its forward and downward views. Simply adding depth features brings no gain. Explicit 3D lifting of depth collides less but often fails to finish at the target, while implicit alignment with a 3D geometry model finishes more often but collides more, so GRID combines both: it lifts monocular depth into ray-corrected 3D positions in the UAV’s frame and, during training only, aligns its visual features with a frozen multi-view geometry model, at no inference cost. On TravelUAV (3,005 test episodes) it has the best success rate on every split, with a relative gain over the state of the art of 25.4% on the unseen map. Preprint on arXiv. <a href="https://arxiv.org/html/2611.23491v1" target="_blank" rel="noopener">Paper</a>, <a href="https://github.com/anas2908/GRID-UAV" target="_blank" rel="noopener">code</a>, <a href="https://github.com/anas2908/GRID-UAV/releases/tag/v1.0" target="_blank" rel="noopener">weights</a>.</p>
+          <figure>
+            <a href="https://arxiv.org/html/2611.23491v1" target="_blank" rel="noopener"><img src="grid-uav-fig2.png" alt="Overview of GRID: front and down camera images feed a policy built on Llama-2; above it, monocular depth is lifted into 3D points in the UAV frame; below it, visual features are aligned with a frozen VGGT during training" width="833" height="375" loading="lazy"></a>
+            <figcaption>Overview of GRID (Figure 2 of the paper). Top: explicit 3D lifting of monocular depth. Middle: the policy. Bottom: implicit alignment with a frozen VGGT, used in training only.</figcaption>
+          </figure>
         </article>
 
         <article class="topic">
@@ -537,6 +550,7 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
       <section class="block" aria-labelledby="first">
         <h2 id="first" class="block-title">First author</h2>
         <ol class="pubs">
+          <li><strong>GRID-UAV: Geometry and Ray-depth Integrated Decision-making for Unmanned Aerial Vehicles.</strong> Anas Khan, Amrin Kareem, Muhammad Umer Sheikh, Biplab Banerjee, Muhammad Haris Khan. <em>arXiv preprint</em> arXiv:2611.23491, 2026. <a href="https://arxiv.org/html/2611.23491v1" target="_blank" rel="noopener">Paper</a>, <a href="https://github.com/anas2908/GRID-UAV" target="_blank" rel="noopener">code</a>, <a href="https://github.com/anas2908/GRID-UAV/releases/tag/v1.0" target="_blank" rel="noopener">weights</a>.</li>
           <li><strong>RadJEPA: Radiology Encoder for Chest X-Rays via Joint Embedding Predictive Architecture.</strong> Anas Khan, Mariam Husain, Pratik Jalan, Kshitij Jadhav. <em>EMNLP 2026</em>, Budapest, Hungary. <a href="https://arxiv.org/pdf/2601.15891" target="_blank" rel="noopener">Paper</a>, <a href="https://huggingface.co/AIDElab-IITBombay/RadJEPA" target="_blank" rel="noopener">model</a> (15k+ downloads), <a href="https://github.com/aidelab-iitbombay/RadJEPA" target="_blank" rel="noopener">code</a>.</li>
           <li><strong>MOD-KG: MultiOrgan Diagnosis Knowledge Graph.</strong> Anas Khan, Pushpak Bhattacharyya. <em>NLP-AI4Health Workshop, IJCNLP-AACL 2025</em>, Mumbai, India. <a href="https://aclanthology.org/2025.nlpai4health-main.2.pdf" target="_blank" rel="noopener">Paper</a>, <a href="https://github.com/anas2908/MOD-KG" target="_blank" rel="noopener">data</a>.</li>
           <li><strong>Hope ‘The Paragraph Guy’ Explains the Rest: Introducing MeSum, the Meme Summarizer.</strong> Anas Khan, Tanik Saikh, Arpan Phukan, Asif Ekbal. <em>Findings of EMNLP 2024</em>, Miami, USA. <a href="https://aclanthology.org/2024.findings-emnlp.389.pdf" target="_blank" rel="noopener">Paper</a>, <a href="https://github.com/anas2908/MeSum" target="_blank" rel="noopener">code</a>.</li>
